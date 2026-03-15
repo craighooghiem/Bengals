@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bengals Mission Control</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto+Condensed:wght@300;400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Scanline overlay -->
+    <div class="scanline-overlay"></div>
+
+    <!-- Header -->
+    <header class="mission-header">
+        <div class="header-left">
+            <div class="bengals-logo-text">
+                <span class="logo-b">B</span>ENGALS
+            </div>
+            <div class="header-subtitle">MISSION CONTROL</div>
+        </div>
+        <div class="header-center">
+            <div class="live-clock" id="liveClock"></div>
+            <div class="header-status">
+                <span class="status-dot"></span>
+                <span id="systemStatus">SYSTEMS ONLINE</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="season-badge">2025 NFL SEASON</div>
+            <button class="refresh-btn" id="refreshBtn" title="Refresh Data">&#x21bb;</button>
+        </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="dashboard-grid">
+
+        <!-- Panel: Team Record -->
+        <section class="panel panel-record" id="panelRecord">
+            <div class="panel-header">
+                <span class="panel-icon">&#9632;</span> SEASON RECORD
+            </div>
+            <div class="panel-body">
+                <div class="record-display" id="recordDisplay">
+                    <span class="record-wins" id="wins">-</span>
+                    <span class="record-separator">-</span>
+                    <span class="record-losses" id="losses">-</span>
+                </div>
+                <div class="record-labels">
+                    <span>W</span><span>L</span>
+                </div>
+                <div class="win-pct-bar">
+                    <div class="win-pct-fill" id="winPctFill"></div>
+                </div>
+                <div class="win-pct-label">WIN %: <span id="winPct">-</span></div>
+                <div class="division-standing" id="divisionStanding">AFC NORTH: -</div>
+            </div>
+        </section>
+
+        <!-- Panel: Last Game -->
+        <section class="panel panel-lastgame" id="panelLastGame">
+            <div class="panel-header">
+                <span class="panel-icon">&#9654;</span> LAST GAME
+            </div>
+            <div class="panel-body">
+                <div class="game-result" id="lastGameResult">-</div>
+                <div class="game-matchup" id="lastGameMatchup">
+                    <div class="matchup-team away" id="lastAwayTeam">
+                        <img id="lastAwayLogo" src="" alt="" class="team-logo-sm">
+                        <span id="lastAwayName">-</span>
+                    </div>
+                    <div class="matchup-score">
+                        <span id="lastAwayScore">-</span>
+                        <span class="score-divider">:</span>
+                        <span id="lastHomeScore">-</span>
+                    </div>
+                    <div class="matchup-team home" id="lastHomeTeam">
+                        <img id="lastHomeLogo" src="" alt="" class="team-logo-sm">
+                        <span id="lastHomeName">-</span>
+                    </div>
+                </div>
+                <div class="game-details" id="lastGameDetails">-</div>
+            </div>
+        </section>
+
+        <!-- Panel: Next Game -->
+        <section class="panel panel-nextgame" id="panelNextGame">
+            <div class="panel-header">
+                <span class="panel-icon">&#9201;</span> NEXT GAME
+            </div>
+            <div class="panel-body">
+                <div class="next-game-opponent" id="nextOpponent">-</div>
+                <div class="next-game-matchup" id="nextGameMatchup">
+                    <img id="nextOpponentLogo" src="" alt="" class="team-logo-md">
+                </div>
+                <div class="next-game-date" id="nextGameDate">-</div>
+                <div class="next-game-venue" id="nextGameVenue">-</div>
+                <div class="countdown-container">
+                    <div class="countdown-label">COUNTDOWN</div>
+                    <div class="countdown-timer" id="countdown">--d --h --m --s</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel: Recent Results -->
+        <section class="panel panel-schedule" id="panelSchedule">
+            <div class="panel-header">
+                <span class="panel-icon">&#9776;</span> RECENT RESULTS
+            </div>
+            <div class="panel-body">
+                <div class="schedule-list" id="recentGames">
+                    <div class="loading-indicator">Loading...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel: Upcoming Schedule -->
+        <section class="panel panel-upcoming" id="panelUpcoming">
+            <div class="panel-header">
+                <span class="panel-icon">&#128197;</span> UPCOMING GAMES
+            </div>
+            <div class="panel-body">
+                <div class="schedule-list" id="upcomingGames">
+                    <div class="loading-indicator">Loading...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel: Key Players -->
+        <section class="panel panel-roster" id="panelRoster">
+            <div class="panel-header">
+                <span class="panel-icon">&#9733;</span> KEY PLAYERS
+            </div>
+            <div class="panel-body">
+                <div class="roster-grid" id="rosterGrid">
+                    <div class="loading-indicator">Loading...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel: Team Stats -->
+        <section class="panel panel-stats" id="panelStats">
+            <div class="panel-header">
+                <span class="panel-icon">&#128200;</span> TEAM STATISTICS
+            </div>
+            <div class="panel-body">
+                <div class="stats-grid" id="statsGrid">
+                    <div class="loading-indicator">Loading...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel: Season Progress -->
+        <section class="panel panel-progress" id="panelProgress">
+            <div class="panel-header">
+                <span class="panel-icon">&#9632;</span> SEASON PROGRESS
+            </div>
+            <div class="panel-body">
+                <div class="progress-section">
+                    <div class="progress-label">SEASON COMPLETION</div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="seasonProgress"></div>
+                    </div>
+                    <div class="progress-value" id="seasonProgressVal">-</div>
+                </div>
+                <div class="progress-section">
+                    <div class="progress-label">PLAYOFF PROBABILITY</div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar playoff-bar" id="playoffProb"></div>
+                    </div>
+                    <div class="progress-value" id="playoffProbVal">-</div>
+                </div>
+                <div class="progress-section">
+                    <div class="progress-label">DIVISION TITLE PROB</div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar division-bar" id="divisionProb"></div>
+                    </div>
+                    <div class="progress-value" id="divisionProbVal">-</div>
+                </div>
+                <div class="progress-section">
+                    <div class="progress-label">SUPER BOWL PROB</div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar sb-bar" id="sbProb"></div>
+                    </div>
+                    <div class="progress-value" id="sbProbVal">-</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel: Standings -->
+        <section class="panel panel-standings" id="panelStandings">
+            <div class="panel-header">
+                <span class="panel-icon">&#127942;</span> AFC NORTH STANDINGS
+            </div>
+            <div class="panel-body">
+                <table class="standings-table">
+                    <thead>
+                        <tr>
+                            <th>TEAM</th>
+                            <th>W</th>
+                            <th>L</th>
+                            <th>PCT</th>
+                            <th>PF</th>
+                            <th>PA</th>
+                        </tr>
+                    </thead>
+                    <tbody id="standingsBody">
+                        <tr><td colspan="6" class="loading-indicator">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Panel: News Ticker -->
+        <section class="panel panel-news" id="panelNews">
+            <div class="panel-header">
+                <span class="panel-icon">&#128240;</span> LATEST INTEL
+            </div>
+            <div class="panel-body">
+                <div class="news-feed" id="newsFeed">
+                    <div class="loading-indicator">Loading...</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mission-footer">
+        <div class="footer-left">Data via ESPN API</div>
+        <div class="footer-center" id="lastUpdated">Last Updated: -</div>
+        <div class="footer-right">WHO DEY</div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

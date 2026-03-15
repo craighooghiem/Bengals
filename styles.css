@@ -1,0 +1,861 @@
+/* ============================================
+   BENGALS MISSION CONTROL - CSS
+   Color Scheme: Orange #FB4F14, Black #000000
+   ============================================ */
+
+:root {
+    --bengals-orange: #FB4F14;
+    --bengals-orange-dim: #c23d0f;
+    --bengals-orange-glow: rgba(251, 79, 20, 0.4);
+    --bengals-orange-subtle: rgba(251, 79, 20, 0.15);
+    --bengals-black: #000000;
+    --bg-dark: #0a0a0a;
+    --bg-panel: #111111;
+    --bg-panel-header: #1a1a1a;
+    --border-color: #2a2a2a;
+    --border-highlight: #FB4F14;
+    --text-primary: #f0f0f0;
+    --text-secondary: #999999;
+    --text-dim: #555555;
+    --win-green: #00cc66;
+    --loss-red: #ff3333;
+    --font-display: 'Orbitron', monospace;
+    --font-body: 'Roboto Condensed', sans-serif;
+    --font-mono: 'Roboto Mono', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Scanline effect */
+.scanline-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.03) 2px,
+        rgba(0, 0, 0, 0.03) 4px
+    );
+}
+
+/* ---- HEADER ---- */
+.mission-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    background: linear-gradient(180deg, #1a1a1a, #111111);
+    border-bottom: 2px solid var(--bengals-orange);
+    box-shadow: 0 2px 20px var(--bengals-orange-glow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.bengals-logo-text {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--bengals-orange);
+    letter-spacing: 4px;
+    text-shadow: 0 0 20px var(--bengals-orange-glow);
+}
+
+.logo-b {
+    font-size: 36px;
+    display: inline-block;
+    margin-right: 2px;
+}
+
+.header-subtitle {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 6px;
+    margin-top: 2px;
+}
+
+.header-center {
+    text-align: center;
+}
+
+.live-clock {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--bengals-orange);
+    letter-spacing: 2px;
+}
+
+.header-status {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--win-green);
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--win-green);
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.season-badge {
+    font-family: var(--font-display);
+    font-size: 12px;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    padding: 6px 14px;
+    letter-spacing: 2px;
+}
+
+.refresh-btn {
+    background: transparent;
+    border: 1px solid var(--bengals-orange);
+    color: var(--bengals-orange);
+    font-size: 20px;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.refresh-btn:hover {
+    background: var(--bengals-orange);
+    color: var(--bengals-black);
+}
+
+.refresh-btn.spinning {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* ---- DASHBOARD GRID ---- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto;
+    gap: 16px;
+    padding: 16px 24px;
+    max-width: 1800px;
+    margin: 0 auto;
+}
+
+/* Panel layout assignments */
+.panel-record    { grid-column: 1; grid-row: 1; }
+.panel-lastgame  { grid-column: 2; grid-row: 1; }
+.panel-nextgame  { grid-column: 3; grid-row: 1; }
+.panel-progress  { grid-column: 4; grid-row: 1 / span 2; }
+.panel-schedule  { grid-column: 1; grid-row: 2; }
+.panel-upcoming  { grid-column: 2; grid-row: 2; }
+.panel-standings { grid-column: 3; grid-row: 2; }
+.panel-roster    { grid-column: 1 / span 2; grid-row: 3; }
+.panel-stats     { grid-column: 3 / span 2; grid-row: 3; }
+.panel-news      { grid-column: 1 / span 4; grid-row: 4; }
+
+/* ---- PANEL BASE ---- */
+.panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+}
+
+.panel:hover {
+    border-color: var(--bengals-orange-dim);
+}
+
+.panel-header {
+    background: var(--bg-panel-header);
+    padding: 10px 16px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--bengals-orange);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.panel-icon {
+    font-size: 10px;
+}
+
+.panel-body {
+    padding: 16px;
+}
+
+.loading-indicator {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    text-align: center;
+    padding: 20px;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* ---- RECORD PANEL ---- */
+.record-display {
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 900;
+    margin: 8px 0;
+}
+
+.record-wins { color: var(--win-green); }
+.record-separator { color: var(--text-dim); margin: 0 8px; }
+.record-losses { color: var(--loss-red); }
+
+.record-labels {
+    display: flex;
+    justify-content: center;
+    gap: 70px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+}
+
+.win-pct-bar {
+    height: 6px;
+    background: var(--border-color);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.win-pct-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--bengals-orange), var(--win-green));
+    border-radius: 3px;
+    transition: width 1s ease;
+    width: 0;
+}
+
+.win-pct-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.division-standing {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--bengals-orange);
+    text-align: center;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ---- GAME PANELS ---- */
+.game-result {
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+}
+
+.game-result.win { color: var(--win-green); }
+.game-result.loss { color: var(--loss-red); }
+.game-result.tie { color: var(--text-secondary); }
+
+.game-matchup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.matchup-team {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.team-logo-sm {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.team-logo-md {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+.matchup-score {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.score-divider {
+    color: var(--text-dim);
+    margin: 0 4px;
+}
+
+.game-details {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+}
+
+/* Next game */
+.next-game-opponent {
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.next-game-matchup {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.next-game-date {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--bengals-orange);
+    margin-bottom: 4px;
+}
+
+.next-game-venue {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+}
+
+.countdown-container {
+    text-align: center;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+.countdown-label {
+    font-family: var(--font-display);
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+}
+
+.countdown-timer {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--bengals-orange);
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px var(--bengals-orange-glow);
+}
+
+/* ---- SCHEDULE LIST ---- */
+.schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.schedule-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.schedule-list::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+.schedule-list::-webkit-scrollbar-thumb {
+    background: var(--bengals-orange-dim);
+    border-radius: 2px;
+}
+
+.schedule-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.02);
+    border-left: 3px solid var(--border-color);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    gap: 8px;
+}
+
+.schedule-item.win {
+    border-left-color: var(--win-green);
+}
+
+.schedule-item.loss {
+    border-left-color: var(--loss-red);
+}
+
+.schedule-item.upcoming-item {
+    border-left-color: var(--bengals-orange);
+}
+
+.schedule-opponent {
+    flex: 1;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.schedule-score {
+    color: var(--text-secondary);
+    min-width: 50px;
+    text-align: right;
+}
+
+.schedule-result {
+    font-weight: 700;
+    min-width: 20px;
+    text-align: center;
+}
+
+.schedule-result.w { color: var(--win-green); }
+.schedule-result.l { color: var(--loss-red); }
+
+.schedule-date {
+    color: var(--text-dim);
+    min-width: 70px;
+    text-align: right;
+}
+
+.schedule-week {
+    color: var(--text-dim);
+    min-width: 40px;
+}
+
+/* ---- ROSTER GRID ---- */
+.roster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.roster-grid::-webkit-scrollbar {
+    width: 4px;
+}
+
+.roster-grid::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+.roster-grid::-webkit-scrollbar-thumb {
+    background: var(--bengals-orange-dim);
+    border-radius: 2px;
+}
+
+.player-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(251, 79, 20, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    transition: border-color 0.3s, background 0.3s;
+}
+
+.player-card:hover {
+    border-color: var(--bengals-orange);
+    background: rgba(251, 79, 20, 0.1);
+}
+
+.player-headshot {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--bengals-orange-dim);
+    background: var(--bg-dark);
+}
+
+.player-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.player-name {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.player-position {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--bengals-orange);
+}
+
+.player-number {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--text-dim);
+    font-weight: 700;
+}
+
+/* ---- STATS GRID ---- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.stat-item {
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.stat-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--bengals-orange);
+}
+
+.stat-rank {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-top: 2px;
+}
+
+.stat-bar {
+    height: 3px;
+    background: var(--border-color);
+    border-radius: 2px;
+    margin-top: 6px;
+    overflow: hidden;
+}
+
+.stat-bar-fill {
+    height: 100%;
+    background: var(--bengals-orange);
+    border-radius: 2px;
+    transition: width 1s ease;
+}
+
+/* ---- PROGRESS BARS ---- */
+.progress-section {
+    margin-bottom: 18px;
+}
+
+.progress-section:last-child {
+    margin-bottom: 0;
+}
+
+.progress-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.progress-bar-container {
+    height: 18px;
+    background: var(--border-color);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1.5s ease;
+    width: 0;
+    position: relative;
+    background: linear-gradient(90deg, var(--bengals-orange-dim), var(--bengals-orange));
+}
+
+.progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 2px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.5);
+    animation: progress-glow 2s infinite;
+}
+
+@keyframes progress-glow {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+.playoff-bar {
+    background: linear-gradient(90deg, #cc6600, var(--bengals-orange));
+}
+
+.division-bar {
+    background: linear-gradient(90deg, #993300, var(--bengals-orange));
+}
+
+.sb-bar {
+    background: linear-gradient(90deg, #661a00, var(--bengals-orange));
+}
+
+.progress-value {
+    font-family: var(--font-display);
+    font-size: 14px;
+    color: var(--bengals-orange);
+    margin-top: 4px;
+    text-align: right;
+}
+
+/* ---- STANDINGS TABLE ---- */
+.standings-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+.standings-table th {
+    text-align: left;
+    padding: 8px 6px;
+    color: var(--text-dim);
+    font-size: 10px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.standings-table td {
+    padding: 8px 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    color: var(--text-secondary);
+}
+
+.standings-table tr.bengals-row {
+    background: var(--bengals-orange-subtle);
+}
+
+.standings-table tr.bengals-row td {
+    color: var(--bengals-orange);
+    font-weight: 700;
+}
+
+.standings-team-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.standings-team-logo {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* ---- NEWS FEED ---- */
+.news-feed {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.news-feed::-webkit-scrollbar {
+    width: 4px;
+}
+
+.news-feed::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+.news-feed::-webkit-scrollbar-thumb {
+    background: var(--bengals-orange-dim);
+    border-radius: 2px;
+}
+
+.news-item {
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border-left: 3px solid var(--bengals-orange);
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.news-item:hover {
+    background: rgba(251, 79, 20, 0.08);
+}
+
+.news-headline {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.news-meta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-dim);
+}
+
+.news-item a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ---- FOOTER ---- */
+.mission-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 24px;
+    background: var(--bg-panel);
+    border-top: 1px solid var(--border-color);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+}
+
+.footer-right {
+    font-family: var(--font-display);
+    font-size: 12px;
+    color: var(--bengals-orange);
+    letter-spacing: 4px;
+    text-shadow: 0 0 10px var(--bengals-orange-glow);
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .panel-record    { grid-column: 1; grid-row: 1; }
+    .panel-lastgame  { grid-column: 2; grid-row: 1; }
+    .panel-nextgame  { grid-column: 1; grid-row: 2; }
+    .panel-progress  { grid-column: 2; grid-row: 2; }
+    .panel-schedule  { grid-column: 1; grid-row: 3; }
+    .panel-upcoming  { grid-column: 2; grid-row: 3; }
+    .panel-standings { grid-column: 1; grid-row: 4; }
+    .panel-roster    { grid-column: 2; grid-row: 4; }
+    .panel-stats     { grid-column: 1 / span 2; grid-row: 5; }
+    .panel-news      { grid-column: 1 / span 2; grid-row: 6; }
+}
+
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    .panel-record,
+    .panel-lastgame,
+    .panel-nextgame,
+    .panel-progress,
+    .panel-schedule,
+    .panel-upcoming,
+    .panel-standings,
+    .panel-roster,
+    .panel-stats,
+    .panel-news {
+        grid-column: 1;
+        grid-row: auto;
+    }
+    .mission-header {
+        flex-direction: column;
+        gap: 8px;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .roster-grid {
+        grid-template-columns: 1fr;
+    }
+}
